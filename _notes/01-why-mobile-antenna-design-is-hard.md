@@ -29,7 +29,7 @@ date: 2026-05-25 17:25:04 +0900
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig1_1-720w.webp 720w, /figures/fig1_1-1200w.webp 1200w" type="image/webp" />
-    <img src="/figures/fig1_1.png" alt="Side-by-side comparison of an idealized antenna model and a mobile device in which the antenna interacts with the finite PCB ground, chassis, and nearby conductors." width="1672" height="941" loading="lazy" />
+    <img src="/figures/fig1_1.png" alt="Side-by-side comparison of an idealized antenna model and a mobile device in which the antenna interacts with the finite PCB ground, chassis, and nearby conductors." width="2724" height="1179" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 1-1. An isolated antenna model and a handset antenna system. In a mobile device, the antenna operates together with the finite PCB ground, frame, display, battery, and nearby conductors.</figcaption>
 </figure>
@@ -63,9 +63,9 @@ The antenna clearance in a product may be only a few millimeters or a few centim
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig1_2.svg" type="image/svg+xml" />
-    <img src="/figures/fig1_2.png" alt="Logarithmic plot of the single-mode Chu reference Q equal to one over ka cubed plus one over ka, increasing rapidly as electrical size ka decreases." width="2170" height="1315" loading="lazy" />
+    <img src="/figures/fig1_2.png" alt="Logarithmic plot of the single-mode Chu lower bound on Q, equal to one over ka cubed plus one over ka, increasing rapidly as electrical size ka decreases. A right-hand axis gives the corresponding maximum minus 6 dB fractional bandwidth. Two markers at 800 megahertz show a 25 millimeter by 5 millimeter antenna clearance alone, with ka about 0.21 and Q of at least 107, and the same clearance together with a 115 millimeter by 50 millimeter ground plane, with ka about 1.05 and Q of at least 1.8." width="2260" height="1360" loading="lazy" />
   </picture>
-  <figcaption class="figure-caption">Fig. 1-2. Canonical single-mode Chu reference for an antenna enclosed by a sphere of radius <em>a</em>. The curve shows the rapid increase of radiation Q as <em>ka</em> becomes small. It is a theoretical reference, not measured handset data.</figcaption>
+  <figcaption class="figure-caption">Fig. 1-2. Canonical single-mode Chu reference for an antenna enclosed by a sphere of radius <em>a</em>. The curve shows the rapid increase of radiation Q as <em>ka</em> becomes small. It is a theoretical reference, not measured handset data. The two markers evaluate the same bound at 800 MHz for the 25 mm × 5 mm antenna clearance alone and for that clearance together with the 115 mm × 50 mm ground plane of the Chapter 4 example.</figcaption>
 </figure>
 
 Miniaturization therefore involves a tradeoff among size, impedance bandwidth, radiation efficiency, and loss sensitivity. The exact tradeoff depends on the antenna structure and loss mechanisms; a high Q by itself does not define the radiation efficiency.
@@ -108,7 +108,7 @@ The reason is not only the local clearance. The antenna sees a different electro
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig1_3.svg" type="image/svg+xml" />
-    <img src="/figures/fig1_3.png" alt="Two identical finite handset grounds showing the same simplified long-axis chassis mode. The same compact source is placed near a short end in one panel and near the middle of a long edge in the other." width="2710" height="1016" loading="lazy" />
+    <img src="/figures/fig1_3.png" alt="Two identical finite handset grounds showing the same simplified long-axis chassis mode. The same compact source is placed near a short end in one panel and near the middle of a long edge in the other. The short-end position is at an electric-field maximum of the mode and is labeled as strong coupling; the long-edge position is at an electric-field minimum and is labeled as weak coupling." width="2713" height="1057" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 1-3. The same source placed at two locations relative to the same chassis mode. The modal distribution is unchanged; only the source location changes.</figcaption>
 </figure>

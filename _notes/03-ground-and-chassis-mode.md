@@ -77,7 +77,7 @@ A conducting loop carries ordinary electric current and produces a magnetic dipo
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig3_1.svg" type="image/svg+xml" />
-    <img src="/figures/fig3_1.png" alt="Two panels showing the same simplified long-axis chassis mode. A capacitive coupling element is placed near a short-end electric-field maximum, and an inductive coupling element is placed near the center long-edge current maximum with the loop normal aligned to the local magnetic field." width="2740" height="1075" loading="lazy" />
+    <img src="/figures/fig3_1.png" alt="Two panels showing the same simplified long-axis chassis mode. A capacitive coupling element is placed near a short-end electric-field maximum, and an inductive coupling element is placed near the center long-edge current maximum with the loop normal aligned to the local magnetic field. Below each panel, a section view shows the electric field between the ground end and the capacitive element, and the magnetic field that encircles the ground plane and passes through the inductive loop." width="2730" height="1536" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 3-1. Capacitive and inductive coupling examples for the same fundamental chassis mode. A practical IFA, PIFA, loop, or slot may contain both coupling mechanisms.</figcaption>
 </figure>

@@ -51,7 +51,7 @@ The example below is taken from the author’s dissertation. The ground plane is
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig4_1.svg" type="image/svg+xml" />
-    <img src="/figures/fig4_1.png" alt="Reproduced line drawing of a 50 millimeter by 115 millimeter ground plane with a 5 millimeter by 25 millimeter top-edge antenna clearance, showing a series inductor near the feed, a series capacitor near the end, and feed spacing D sub f." width="2456" height="1585" loading="lazy" />
+    <img src="/figures/fig4_1.png" alt="Line drawing of a 50 millimeter by 115 millimeter ground plane with a 5 millimeter by 25 millimeter top-edge antenna clearance, beside an enlarged not-to-scale schematic of the antenna in that clearance: a strip shorted to ground at one end, a feed port at spacing D sub f from the short, a series inductor just after the feed, and a series capacitor between the far end of the strip and the ground." width="2590" height="1104" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 4-1. Loaded-antenna geometry reproduced from the author’s dissertation, Fig. 2.12. The inductor and capacitor values are varied while the resonance is retuned near 800 MHz.</figcaption>
 </figure>
@@ -78,7 +78,7 @@ Case #1 used a small series inductance and large end capacitance:
 
 <figure class="technical-figure">
   <picture tabindex="0">
-    <img src="/figures/fig4_2.png" alt="Original simulated surface-current magnitude at 800 megahertz for two loading cases of the same antenna outline. Case 5 has current decreasing toward the end and is more monopole-like; Case 1 has stronger current around the complete path and is more loop-like." width="2400" height="1080" loading="lazy" />
+    <img src="/figures/fig4_2.png" alt="Original simulated surface-current magnitude at 800 megahertz for two loading cases of the same antenna outline. Case 5 has current decreasing toward the end and is more monopole-like; Case 1 has stronger current around the complete path and is more loop-like." width="1560" height="1312" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 4-2. Computed surface-current distributions at 800 MHz. The panels use the original thesis simulation output. Source: M.-G. Kim, Ph.D. dissertation, Hanyang University, 2020, Fig. 2.13.</figcaption>
 </figure>
@@ -102,7 +102,7 @@ The measured −6 dB bandwidths were 10, 15, 25, 30, and 41 MHz, respectively.
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig4_3.svg" type="image/svg+xml" />
-    <img src="/figures/fig4_3.png" alt="Plot of minus 6 dB impedance bandwidth for five tuned loading cases near 800 megahertz. The lossless simulated bandwidth rises from 9.1 to 16.6 megahertz, and measured bandwidth rises from 10 to 41 megahertz as the distribution changes from more loop-like to more monopole-like." width="2290" height="1435" loading="lazy" />
+    <img src="/figures/fig4_3.png" alt="Plot of minus 6 dB impedance bandwidth for five tuned loading cases near 800 megahertz. The lossless simulated bandwidth rises from 9.1 to 16.6 megahertz, and measured bandwidth rises from 10 to 41 megahertz as the distribution changes from more loop-like to more monopole-like." width="2290" height="1480" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 4-3. −6 dB impedance bandwidth for five loading cases tuned near 800 MHz. Data are replotted from Tables 2.5 and 2.6 of the author’s dissertation. The measured bandwidth includes conductor, dielectric, and component loss and must not be interpreted as radiation efficiency.</figcaption>
 </figure>

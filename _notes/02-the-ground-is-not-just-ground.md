@@ -56,7 +56,7 @@ For a simplified fundamental long-axis mode:
 <figure class="technical-figure">
   <picture tabindex="0">
     <source srcset="/figures/fig2_1.svg" type="image/svg+xml" />
-    <img src="/figures/fig2_1.png" alt="Conceptual rectangular handset ground with longitudinal surface current strongest near the center and surface-charge or fringing-electric-field regions near the ends, followed by normalized one-dimensional current and charge proxy curves." width="2410" height="1840" loading="lazy" />
+    <img src="/figures/fig2_1.png" alt="Conceptual rectangular handset ground with longitudinal surface current strongest near the center and surface-charge or fringing-electric-field regions near the ends, followed by normalized one-dimensional current and charge proxy curves." width="2249" height="2111" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 2-1. First-order picture of the fundamental long-axis mode of a finite rectangular ground. The curves are conceptual and are not characteristic-mode simulation results.</figcaption>
 </figure>
@@ -98,7 +98,7 @@ Therefore:
 
 <figure class="technical-figure">
   <picture tabindex="0">
-    <img src="/figures/fig2_2.png" alt="Actual simulated characteristic-current distributions for the first three modes of a 30 millimeter by 150 millimeter rectangular conducting plate, shown with their modal-significance curves." width="2200" height="1350" loading="lazy" />
+    <img src="/figures/fig2_2.png" alt="Actual simulated characteristic-current distributions for the first three modes of a 30 millimeter by 150 millimeter rectangular conducting plate, shown with their modal-significance curves." width="1320" height="1842" loading="lazy" />
   </picture>
   <figcaption class="figure-caption">Fig. 2-2. Characteristic currents and modal significance of a 30 mm × 150 mm rectangular ground. This is actual simulation data from the author’s dissertation and uses a different geometry from the 150 mm × 80 mm conceptual example above. Source: M.-G. Kim, Ph.D. dissertation, Hanyang University, 2020, Figs. 2.2 and 2.3.</figcaption>
 </figure>

@@ -54,7 +54,7 @@ robots: noindex, nofollow
         </blockquote>
 
         <figure class="technical-figure">
-          <img src="{{ '/figures/fig1_1.png' | relative_url }}" width="1672" height="941" alt="Comparison of an isolated monopole and ground with a smartphone carrying distributed chassis current.">
+          <img src="{{ '/figures/fig1_1.png' | relative_url }}" width="2724" height="1179" alt="Comparison of an isolated monopole and ground with a smartphone carrying distributed chassis current.">
           <figcaption class="figure-caption">Figure/caption primitive with explicit dimensions, square corners, and a bordered Surface reading field.</figcaption>
         </figure>
 
