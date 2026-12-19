@@ -1,75 +1,81 @@
 ---
 layout: home
-title: RF Systems Engineer
-description: RF systems engineer working across antennas, RF systems, modem receiver algorithms, and wireless device integration.
+title: RF & Antenna Systems Engineer
+description: Min-Gi Kim works on mobile antennas, adaptive impedance tuning, RF hardware validation, and UWB receiver development.
 ---
 
 {% assign profile = site.data.profile %}
-{% assign selected_work = site.data.selected_work %}
-{% assign public_notes = site.notes | where: "published", true | sort: "date" | reverse %}
+{% assign technical_notes = site.notes | where: "published", true | where_exp: "note", "note.kind != 'perspective'" | sort: "date" | reverse %}
+{% assign publications = site.data.publications | where: "featured", true %}
 
-<section class="home-section selected-work" aria-labelledby="selected-work-title">
-  <header class="section-heading">
-    <div>
-      <p class="eyebrow">Selected engineering work</p>
-      <h2 id="selected-work-title">Problems across the wireless signal chain</h2>
-    </div>
-    <p>Public-safe summaries of engineering domains, contributions, and working methods.</p>
-  </header>
+<section class="portfolio-intro" aria-labelledby="masthead-title">
+  <h1 id="masthead-title">{{ profile.name | escape }}</h1>
+  <div class="portfolio-intro__role">
+    <p><strong>RF &amp; Antenna Systems Engineer</strong></p>
+    <p>Mobile antennas, RF hardware validation, and UWB receivers.</p>
+  </div>
+  <div class="portfolio-actions">
+    <a class="portfolio-button" href="{{ '/about/' | relative_url }}#cv">View CV</a>
+    <a class="portfolio-text-link" href="{{ profile.scholar }}">Google Scholar</a>
+  </div>
+</section>
 
-  <ol class="work-ledger">
-    {% for work in selected_work %}
-      <li class="work-card">
-        <article>
-          <p class="work-card__index">Area 0{{ forloop.index }}</p>
-          <h3>{{ work.title }}</h3>
-          <dl class="work-card__details">
-            <div><dt>Problem domain</dt><dd>{{ work.domain }}</dd></div>
-            <div><dt>Contribution</dt><dd>{{ work.contribution }}</dd></div>
-            <div><dt>Method</dt><dd>{{ work.approach }}</dd></div>
-          </dl>
-          {% if work.evidence.url %}
-            <p class="work-card__evidence"><a href="{{ work.evidence.url | relative_url }}">{{ work.evidence.label }}</a></p>
-          {% else %}
-            <p class="work-card__evidence work-card__evidence--unlinked">Public artifact not listed</p>
-          {% endif %}
-        </article>
+<div class="portfolio-columns">
+  <section class="portfolio-column" id="work" aria-labelledby="selected-work-title">
+    <h2 id="selected-work-title">Selected work</h2>
+    <ul class="portfolio-rows">
+      {% for work in site.data.selected_work %}
+      <li>
+        <h3>{{ work.title | escape }}</h3>
+        <p>{{ work.preview_summary | escape }}</p>
+        {% if work.id == 'mobile-antennas' %}
+        <p><a class="portfolio-text-link" href="https://doi.org/10.1109/APMC65046.2025.11378996">APMC 2025 paper</a></p>
+        {% endif %}
       </li>
+      {% endfor %}
+    </ul>
+    <a class="portfolio-text-link" href="{{ '/about/' | relative_url }}">Engineering background</a>
+  </section>
+  <section class="portfolio-column" aria-labelledby="featured-notes-title">
+    <h2 id="featured-notes-title">Engineering notes</h2>
+    <ul class="portfolio-rows">
+      {% for note in technical_notes limit: 2 %}
+      {% assign series = site.data.series | where: "id", note.series | first %}
+      <li>
+        {% if series %}<p class="journal-kicker">{{ series.title | escape }}</p>{% endif %}
+        <h3><a href="{{ note.url | relative_url }}">{% include display-note-title.html note=note series=series %}</a></h3>
+        {% if note.summary %}<p>{{ note.summary | escape }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="portfolio-text-link" href="{{ '/notes/' | relative_url }}">Browse all notes</a>
+  </section>
+</div>
+
+<section class="portfolio-about" aria-labelledby="home-about-title">
+  <h2 id="home-about-title">About me</h2>
+  <div>
+    <p class="portfolio-about__credentials">Staff Engineer, Samsung Electronics · Ph.D.</p>
+    <p>I started out designing compact mobile antennas, then worked on adaptive impedance tuning and RF hardware validation. My current work focuses on UWB receiver algorithms. I use link-level simulation and lab measurements to understand how RF impairments affect receiver performance.</p>
+    <a class="portfolio-text-link" href="{{ '/about/' | relative_url }}">Full bio &amp; CV</a>
+  </div>
+</section>
+
+{% if publications.size > 0 %}
+<section class="portfolio-publications" id="publications">
+  {% include publications.html items=publications %}
+</section>
+{% endif %}
+
+{% assign patent_applications = site.data.patent_applications | where: "featured", true %}
+{% if patent_applications.size > 0 %}
+<section class="portfolio-publications portfolio-patents" id="patent-applications" aria-labelledby="patent-applications-title">
+  <h2 id="patent-applications-title">Patent Applications</h2>
+  <ol class="publication-list">
+    {% for family in patent_applications %}
+    {% include patent-record.html family=family %}
     {% endfor %}
   </ol>
+  <p><a class="portfolio-text-link" href="{{ '/about/' | relative_url }}#patents">View patents and published applications</a></p>
 </section>
-
-<section class="home-section featured-notes" aria-labelledby="featured-notes-title">
-  {% assign series = site.data.series | first %}
-  <header class="section-heading">
-    <div>
-      <p class="eyebrow">Featured engineering notes</p>
-      <h2 id="featured-notes-title">Recent public field notes</h2>
-    </div>
-    <p>{{ series.description }}</p>
-  </header>
-  {% include series-progress.html title=series.title complete=series.published_chapters total=series.total_chapters %}
-
-  <ul class="note-list">
-    {% for note in public_notes limit: 4 %}
-      {% include note-row.html chapter=note.chapter title=note.title summary=note.summary date=note.date url=note.url %}
-    {% endfor %}
-  </ul>
-  <p class="section-action"><a class="button" href="{{ '/notes/' | relative_url }}">View all Engineering Notes</a></p>
-</section>
-
-{% include publications.html items=site.data.publications %}
-
-<section class="home-closing" aria-label="Engineering perspective and contact">
-  <div class="home-closing__panel">
-    <p class="eyebrow">Engineering perspective</p>
-    <h2>Connecting behavior across layers</h2>
-    <p>My focus is the connection between electromagnetic and antenna behavior, RF-system effects, receiver algorithms, and implementation verified through simulation and measurement.</p>
-    <p><a href="{{ '/about/' | relative_url }}">Read the professional narrative</a></p>
-  </div>
-  <div class="home-closing__panel">
-    <p class="eyebrow">Contact and profiles</p>
-    <h2>Evaluate or get in touch</h2>
-    {% include contact-block.html %}
-  </div>
-</section>
+{% endif %}

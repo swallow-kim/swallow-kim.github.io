@@ -4,14 +4,22 @@ layout: default
 {% assign series_entry = site.data.series | where: "id", page.series | first %}
 <article class="page-shell shell">
   <header class="page-shell__header">
-    <p class="eyebrow">{{ series_entry.title | default: "Engineering Notes" }} · Chapter {{ page.chapter }}</p>
+    {% if page.kind == "perspective" %}
+      <p class="eyebrow">Perspectives</p>
+    {% elsif series_entry and page.chapter %}
+      <p class="eyebrow">{{ series_entry.title }} · Chapter {{ page.chapter }}</p>
+    {% else %}
+      <p class="eyebrow">Engineering Notes</p>
+    {% endif %}
     <h1 class="page-shell__title">{{ page.title }}</h1>
     {% if page.summary %}
       <p class="article-summary">{{ page.summary }}</p>
     {% endif %}
     <dl class="article-meta">
-      <div><dt>Series</dt><dd><a href="{{ '/notes/' | relative_url }}">{{ series_entry.title | default: "Engineering Notes" }}</a></dd></div>
+      {% if series_entry and page.chapter %}
+      <div><dt>Series</dt><dd><a href="{{ '/notes/' | relative_url }}">{{ series_entry.title }}</a></dd></div>
       <div><dt>Chapter</dt><dd>{{ page.chapter }} of {{ series_entry.total_chapters }}</dd></div>
+      {% endif %}
       {% if page.date %}<div><dt>Published</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></dd></div>{% endif %}
       {% if page.last_modified_at %}<div><dt>Updated</dt><dd><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %d, %Y" }}</time></dd></div>{% endif %}
     </dl>
@@ -22,7 +30,7 @@ layout: default
     </div>
   </div>
   <footer class="article-footer">
-    {% include chapter-navigation.html %}
+    {% if series_entry and page.chapter %}{% include chapter-navigation.html %}{% endif %}
     <a class="button" href="{{ '/notes/' | relative_url }}">Back to Engineering Notes</a>
   </footer>
 </article>

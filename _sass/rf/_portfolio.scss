@@ -1,0 +1,328 @@
+// Home and journal variants. Article typography and routes are untouched.
+.portfolio-home,
+.journal {
+  --shell-max: 83rem;
+  padding-block: 0 var(--space-16);
+}
+
+.portfolio-intro {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-8);
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.portfolio-intro h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  letter-spacing: -0.035em;
+}
+
+.portfolio-intro__role p,
+.portfolio-rows p,
+.journal-feature p,
+.journal-intro p,
+.journal-author p { margin: 0; }
+
+.portfolio-intro__role p:first-child {
+  font-size: var(--type-lead);
+  line-height: 1.3;
+}
+
+.portfolio-intro__role p + p { color: var(--color-muted); }
+
+.portfolio-actions,
+.journal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+}
+
+.portfolio-button,
+.portfolio-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+}
+
+.portfolio-button {
+  padding-inline: var(--space-4);
+  background: var(--color-signal);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.portfolio-button:hover,
+.portfolio-button:active {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.portfolio-columns {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+
+.portfolio-column { min-width: 0; }
+
+.portfolio-column h2,
+.portfolio-publications h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  text-wrap: wrap;
+}
+
+.portfolio-rows {
+  list-style: none;
+  margin: var(--space-4) 0 var(--space-2);
+  padding: 0;
+}
+
+.portfolio-rows li {
+  padding-block: var(--space-3);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.portfolio-rows h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+  text-wrap: wrap;
+}
+
+.portfolio-rows h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+}
+
+.portfolio-rows h3 + p {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+.portfolio-publications {
+  padding-top: var(--space-6);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.portfolio-publications .home-section { margin-top: 0; }
+.portfolio-publications .section-heading { padding-top: 0; }
+
+.journal { --shell-max: 66rem; }
+.journal-intro {
+  padding-block: var(--space-8);
+  border-bottom: var(--rule-thin) solid var(--color-ink);
+}
+
+.journal-intro h1 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  letter-spacing: -0.045em;
+  text-wrap: wrap;
+}
+
+.journal-series { margin-block: var(--space-8); }
+
+.journal-series-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.journal-series-heading h2 { margin: 0; }
+
+.journal-kicker {
+  font-family: var(--font-technical);
+  color: var(--color-muted);
+  font-size: var(--type-meta);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.journal-feature {
+  padding-block: var(--space-6);
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.journal-feature h3 {
+  margin: var(--space-2) 0 var(--space-3);
+  max-width: 24ch;
+  font-size: clamp(2rem, 5vw, 3.9rem);
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+  text-wrap: wrap;
+}
+
+.journal-feature h3 a {
+  color: var(--color-ink);
+  text-decoration-color: transparent;
+}
+
+.journal-feature h3 a:hover,
+.journal-feature h3 a:focus-visible {
+  color: var(--color-signal);
+  text-decoration-color: currentColor;
+}
+
+.journal-feature p:last-child { max-width: var(--measure-reading); }
+
+.journal-archive {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journal-archive li {
+  display: grid;
+  grid-template-columns: minmax(3.25rem, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-4);
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.journal-archive a {
+  display: block;
+  min-height: var(--control-min);
+  padding-block: var(--space-2);
+  font-size: var(--type-lead);
+}
+
+.journal-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-8);
+  padding-block: var(--space-4);
+  border-top: var(--rule-thin) solid var(--color-ink);
+}
+
+.journal-author strong { font-size: var(--type-lead); }
+@media (min-width: 48rem) {
+  .portfolio-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .portfolio-column + .portfolio-column {
+    border-inline-start: var(--rule-thin) solid var(--color-rule);
+    padding-inline-start: var(--space-8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .portfolio-intro {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: var(--space-6);
+    padding-block: var(--space-10);
+  }
+  .portfolio-intro__role {
+    padding-inline-start: var(--space-6);
+    border-inline-start: var(--rule-thin) solid var(--color-rule);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .portfolio-intro { padding-block: var(--space-6); }
+  .portfolio-columns { gap: var(--space-6); padding-block: var(--space-6); }
+  .portfolio-column + .portfolio-column {
+    border-top: var(--rule-thin) solid var(--color-rule);
+    padding-top: var(--space-5);
+  }
+  .journal-archive li { gap: var(--space-2); }
+}
+
+.portfolio-about {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.portfolio-about h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+}
+
+.portfolio-about p {
+  margin: 0;
+  max-width: var(--measure-reading);
+}
+
+@media (min-width: 48rem) {
+  .portfolio-about {
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.5fr);
+    column-gap: var(--space-8);
+  }
+}
+
+.portfolio-about p.portfolio-about__credentials {
+  margin-bottom: var(--space-2);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.cv-sheet {
+  max-width: 65rem;
+  scroll-margin-top: var(--space-4);
+}
+.cv-lead { max-width: var(--measure-reading); margin-bottom: var(--space-3); }
+.cv-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-2);
+}
+.cv-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--rule-thin) solid var(--color-rule);
+  scroll-margin-top: var(--space-4);
+}
+.cv-section h2 { margin: 0 0 var(--space-4); }
+.cv-role {
+  border-top: var(--rule-thin) solid var(--color-rule);
+  padding-block: var(--space-4);
+}
+.cv-role:first-of-type { border-top: 0; padding-top: 0; }
+.cv-role__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-2);
+}
+.cv-role__heading h3,
+.cv-role__heading h4,
+.cv-role__heading p { margin: 0; }
+.cv-role__heading h4 { font-size: var(--type-lead); }
+.cv-role > p,
+.cv-assignments p { max-width: var(--measure-reading); margin-bottom: var(--space-2); }
+.cv-assignments { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.cv-assignments li { padding-block: var(--space-3); }
+.cv-assignments li + li { border-top: var(--rule-thin) solid var(--color-rule); }
+.cv-skills { margin: 0; display: grid; gap: var(--space-3); }
+.cv-skills dt { font-weight: 600; }
+.cv-skills dd { margin: 0; max-width: var(--measure-reading); }
+
+@media (min-width: 48rem) {
+  .cv-skills { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 35rem) {
+  .cv-role__heading { display: block; }
+  .cv-role__heading > .journal-kicker { margin-top: var(--space-1); }
+}
+@media print {
+  .site-header, .site-footer, .skip-link, .cv-nav { display: none; }
+  .page-shell { padding: 0; }
+  .cv-role__heading { break-after: avoid; }
+  .cv-assignments li { break-inside: avoid; }
+}
+
+.patent-records { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+.patent-records li + li { margin-top: var(--space-2); }
+.cv-section .publication-list + h3 { margin-top: var(--space-6); }
+.publication-item__meta { overflow-wrap: anywhere; }

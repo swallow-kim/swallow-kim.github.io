@@ -1,0 +1,11 @@
+{%- if include.series and include.note.chapter -%}
+  {%- assign prefix = include.series.title | append: ' Notes #' | append: include.note.chapter | append: ': ' -%}
+  {%- assign title_start = include.note.title | slice: 0, prefix.size -%}
+  {%- if title_start == prefix -%}
+    {{- include.note.title | remove_first: prefix | escape -}}
+  {%- else -%}
+    {{- include.note.title | escape -}}
+  {%- endif -%}
+{%- else -%}
+  {{- include.note.title | escape -}}
+{%- endif -%}

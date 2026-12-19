@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% assign public_notes = site.notes | where: "published", true %}
+{% assign technical_notes = public_notes | where_exp: "note", "note.kind != 'perspective'" %}
+{% assign perspectives = public_notes | where: "kind", "perspective" | sort: "date" | reverse %}
+<div class="journal shell">
+  <header class="journal-intro">
+    <h1>{{ page.title | escape }}</h1>
+    <p>Technical writing by Min-Gi Kim on antennas, RF systems, and UWB receivers.</p>
+    {% if perspectives.size > 0 %}
+    <nav aria-label="Writing categories" class="journal-links">
+      <a class="portfolio-text-link" href="#technical-notes">Technical notes</a>
+      <a class="portfolio-text-link" href="#perspectives">Perspectives</a>
+    </nav>
+    {% endif %}
+  </header>
+
+  <div id="technical-notes">
+  {% for series in site.data.series %}
+  {% assign series_notes = technical_notes | where: "series", series.id | sort: "chapter" %}
+  {% assign featured = series_notes | last %}
+  {% if featured %}
+  <section class="journal-series" aria-labelledby="series-{{ series.id }}">
+    <div class="journal-series-heading">
+      <h2 id="series-{{ series.id }}">{{ series.title | escape }}</h2>
+      <span class="journal-kicker">{{ series_notes.size }} published chapters</span>
+    </div>
+    <article class="journal-feature">
+      <p class="journal-kicker">Chapter {{ featured.chapter }} · Latest in this series</p>
+      <h3><a href="{{ featured.url | relative_url }}">{% include display-note-title.html note=featured series=series %}</a></h3>
+      <p>{{ featured.summary | escape }}</p>
+    </article>
+    {% if series_notes.size > 1 %}
+    <ol class="journal-archive" aria-label="Earlier chapters">
+      {% for note in series_notes %}
+      {% unless note.url == featured.url %}
+      <li><span class="journal-kicker">Ch. {{ note.chapter }}</span><a href="{{ note.url | relative_url }}">{% include display-note-title.html note=note series=series %}</a></li>
+      {% endunless %}
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% endfor %}
+  {% assign standalone = technical_notes | where_exp: "note", "note.series == nil" | sort: "date" | reverse %}
+  {% if standalone.size > 0 %}
+  <section class="journal-series" aria-labelledby="standalone-title">
+    <h2 id="standalone-title">Standalone notes</h2>
+    <ul class="journal-archive">
+      {% for note in standalone %}
+      <li><span class="journal-kicker">{{ note.date | date: "%Y" }}</span><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  </div>
+
+  {% if perspectives.size > 0 %}
+  <section class="journal-series" id="perspectives" aria-labelledby="perspectives-title">
+    <h2 id="perspectives-title">Perspectives</h2>
+    <p>Personal views on engineering practice.</p>
+    <ul class="journal-archive">
+      {% for note in perspectives %}
+      <li><span class="journal-kicker">{{ note.date | date: "%Y" }}</span><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <aside class="journal-author" aria-label="About the author">
+    <div><p class="journal-kicker">About the author</p><p><strong>Min-Gi Kim</strong></p></div>
+    <div class="journal-links">
+      <a class="portfolio-text-link" href="{{ '/about/' | relative_url }}#cv">View CV</a>
+      <a class="portfolio-text-link" href="{{ '/' | relative_url }}#work">Selected work</a>
+    </div>
+  </aside>
+</div>

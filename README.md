@@ -5,7 +5,7 @@ Custom Jekyll personal engineering portfolio and technical notes site for **Min-
 ## Structure
 
 - `_notes/` - series notes managed via Jekyll collection (`layout: note`, `output: true`)
-- `_layouts/` - custom layouts (`default`, `home`, `page`, `note`)
+- `_layouts/` - custom layouts (`default`, `home`, `page`, `journal`, `note`)
 - `_includes/` - reusable components (`header`, `footer`, `engineer-masthead`, `note-row`, `series-progress`, `chapter-navigation`, `publications`, `callout`, `contact-block`)
 - `_sass/rf/` - SCSS design system (`_tokens.scss`, `_base.scss`, `_layout.scss`, `_primitives.scss`, `_fonts.scss`)
 - `_data/` - metadata sources (`series.yml`, `profile.yml`, `selected_work.yml`, `publications.yml`)
@@ -55,10 +55,13 @@ image:
 
 `jekyll-seo-tag` uses `description` and `image` for page and social metadata. Add an image only when the actual asset and accurate alt text exist.
 
+An opinion piece can use `kind: perspective` and omit `series` and `chapter`. Keep it unpublished until reviewed; the Notes archive only displays the Perspectives navigation when at least one such piece is public.
+
 ## Portfolio data
 
 - Edit `_data/selected_work.yml` to maintain the public-safe engineering work summaries. Evidence links are optional and must point to real public artifacts.
 - Add future note groups to `_data/series.yml`; `notes.md` discovers every series by `id`, so the archive is not tied to one hard-coded series.
+- Store verified published patent applications separately in `_data/patent_applications.yml`. Use the actual publication number, inventors, and publication date rather than presenting an application as a grant.
 - Add a publication to `_data/publications.yml` only after verifying its title, author order, venue, year, pages, DOI, and link. Supported keys are `title`, `authors` (list), `authorship`, `venue`, `year`, optional `volume`, optional `issue`, `pages`, `doi`, `url`, and optional `description`. The homepage section stays absent while the list is empty.
 
 ## Local Validation & Preview Commands

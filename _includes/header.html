@@ -3,9 +3,10 @@
     <a class="site-brand" href="{{ '/' | relative_url }}">Min-Gi Kim</a>
     <nav class="site-nav" aria-label="Primary">
       <ul class="site-nav__list">
-        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
-        <li><a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' or page.collection == 'notes' %} aria-current="page"{% endif %}>Engineering Notes</a></li>
-        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{{ '/' | relative_url }}#work">Work</a></li>
+        <li><a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% elsif page.collection == 'notes' %} aria-current="location"{% endif %}>Notes</a></li>
+        {% if site.data.publications.size > 0 %}<li><a href="{{ '/' | relative_url }}#publications">Publications</a></li>{% endif %}
+        <li><a href="{{ '/about/' | relative_url }}#cv"{% if page.url == '/about/' %} aria-current="page"{% endif %}>CV</a></li>
       </ul>
     </nav>
   </div>

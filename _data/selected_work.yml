@@ -1,20 +1,23 @@
 - id: mobile-antennas
-  title: Mobile Antennas & Adaptive Tuning
+  title: Mobile Antennas & Adaptive Tuning Algorithms
+  preview_summary: Developed adaptive impedance-matching algorithms for mobile antennas under changing loads.
   domain: Compact and multiband antennas across mobile, wearable, wireless-module, and IoT form factors, followed by adaptive tuning under changing device conditions.
-  contribution: Connected electromagnetic and current-mode interpretation with impedance characterization, matching networks, RF calibration, and tuner control.
+  contribution: Led algorithm development for adaptive antenna tuning, using impedance characterization, RF calibration, and tuner control.
   approach: Model-based optimization, conducted and OTA correlation, and antenna-RFFE-modem-platform validation.
   evidence:
     label: Read the Mobile Antenna Design notes
     url: /notes/
 
 - id: rf-algorithms
-  title: RF Hardware-Algorithm Integration
+  title: RF Transmitter System Development & Validation
+  preview_summary: Integrated wideband digital predistortion into RF transmitters and built automated board-level validation workflows.
   domain: Translating transmitter algorithms into stable behavior across practical PA, RFIC, feedback-receiver, and board-level signal paths.
-  contribution: Implemented and validated wideband memory-DPD flows under real RF hardware constraints.
+  contribution: Integrated a wideband memory DPD model into the transmitter system and developed automated validation workflows for RF boards.
   approach: Custom reference boards and test benches, waveform generation and RF capture, ACLR/EVM measurement, de-embedding, automation, and hardware-algorithm correlation.
 
 - id: uwb-receiver
   title: UWB Receiver & Link-Level Simulation
+  preview_summary: Receiver digital front-end algorithms and C++ link-level simulation.
   domain: Rx digital front-end filtering and signal conditioning under blockers, interference, and RF/analog front-end impairments.
   contribution: Receiver-algorithm analysis, link-level simulation ownership, and system-level root-cause work.
   approach: C++ simulation with configurable CIR and radar-channel modeling, plus Python/MATLAB analysis workflows and engineering interfaces.
