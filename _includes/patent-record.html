@@ -1,0 +1,14 @@
+{%- assign family = include.family -%}
+{%- assign primary = family.records | first -%}
+<li class="publication-item">
+  <p class="publication-item__title"><a href="{{ primary.url | escape }}" lang="{{ primary.lang }}">{{ primary.title | escape }}</a></p>
+  {% if primary.inventors %}<p class="publication-item__citation">{{ primary.inventors | join: ", " | escape }}</p>{% endif %}
+  <ul class="patent-records">
+    {% for record in family.records %}
+    <li>
+      {% if forloop.first == false and record.title != primary.title %}<span lang="{{ record.lang }}">{{ record.title | escape }}</span><br>{% endif %}
+      <span class="publication-item__meta"><a href="{{ record.url | escape }}">{{ record.number | escape }}</a> · {{ record.label | escape }} · <time datetime="{{ record.date }}">{{ record.date | date: "%b %d, %Y" }}</time></span>
+    </li>
+    {% endfor %}
+  </ul>
+</li>

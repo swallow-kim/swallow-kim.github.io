@@ -23,6 +23,12 @@ RF Field Notes feels like a carefully kept engineering notebook prepared for pub
 - The footer closes the page with a hairline and compact mono metadata.
 - At tablet and mobile widths the hierarchy—not fixed coordinates—is preserved. Columns stack, rules become horizontal, and no information is removed.
 
+### Portfolio home and journal variants
+
+- Home uses a compact identity row, two equal work/writing columns, and an evidence section. On narrow screens the columns stack in source order. CV and Notes remain directly reachable in the header.
+- The Notes archive uses an editorial headline, one featured published chapter per series, a ruled earlier-chapter index, and a compact author footer. Personal perspectives are only visible once published and are labelled separately.
+- The graph-paper masthead is not required on Home or Notes. The six color tokens, local typefaces, responsive reading measure, and keyboard focus treatment still apply. Note article layout stays unchanged.
+
 ## 2. Color
 
 ### Palette

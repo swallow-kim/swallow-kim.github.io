@@ -1,0 +1,7 @@
+{%- assign paper = include.paper -%}
+<li class="publication-item">
+  <p class="publication-item__title"><a href="{{ paper.url | escape }}"{% if paper.lang %} lang="{{ paper.lang }}"{% endif %}>{{ paper.title | escape }}</a></p>
+  {% if paper.title_en %}<p class="publication-item__citation" lang="en">{{ paper.title_en | escape }}</p>{% endif %}
+  <p class="publication-item__citation">{{ paper.authors | join: ", " | escape }}. <cite>{{ paper.venue | escape }}</cite>{% if paper.volume %}, vol. {{ paper.volume }}{% endif %}{% if paper.issue %}, no. {{ paper.issue }}{% endif %}{% if paper.pages %}, pp. {{ paper.pages }}{% endif %}, {{ paper.year }}.</p>
+  {% if paper.doi %}<p class="publication-item__meta">DOI: <a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.doi | escape }}</a></p>{% endif %}
+</li>

@@ -1,0 +1,356 @@
+- group: industry
+  featured: true
+  records:
+  - number: US20260399700A1
+    title: Terminal performing closed loop antenna impedance tuning operation using reference information based
+      on heterogeneous domains and method of generating reference information
+    date: '2026-12-10'
+    label: U.S. patent application publication
+    url: https://patents.google.com/patent/US20260399700A1/en
+    lang: en
+    inventors:
+    - Min-Gi Kim
+    - Hyungcheol Kim
+    - Sangmi Noh
+    - Hyungsun Lim
+    - Dooseok Choi
+- group: industry
+  featured: true
+  records:
+  - number: US20260039325A1
+    title: Electronic device including tuning circuit and method of controlling the tuning circuit
+    date: '2026-02-05'
+    label: U.S. patent application publication
+    url: https://patents.google.com/patent/US20260039325A1/en
+    lang: en
+    inventors:
+    - Min-Gi Kim
+    - Sumin Kim
+    - Sangmi Noh
+    - Hyung Sun Lim
+    - Dooseok Choi
+    - Joonhoi Hur
+  - number: KR20260018593A
+    title: 튜닝 회로를 포함하는 전자 장치 및 튜닝 회로의 제어 방법
+    date: '2026-02-09'
+    label: Korean patent application publication
+    url: https://patents.google.com/patent/KR20260018593A/ko
+    lang: ko
+    inventors:
+    - 김민기
+    - 김수민
+    - 노상미
+    - 임형선
+    - 최두석
+    - 허준회
+- group: industry
+  featured: true
+  records:
+  - number: US20260018784A1
+    title: Closed-loop antenna impedance tuning system and driving
+    date: '2026-01-15'
+    label: U.S. patent application publication
+    url: https://patents.google.com/patent/US20260018784A1/en
+    lang: en
+    inventors:
+    - Sumin Kim
+    - Min-Gi Kim
+    - Sangmi Noh
+  - number: KR20260010117A
+    title: 폐루프 안테나 임피던스 튜닝 시스템 및 이의 동작 방법
+    date: '2026-01-20'
+    label: Korean patent application publication
+    url: https://patents.google.com/patent/KR20260010117A/ko
+    lang: ko
+    inventors:
+    - 김수민
+    - 김민기
+    - 노상미
+- group: university
+  featured: false
+  records:
+  - number: KR102316513B1
+    title: 안테나
+    date: '2021-10-22'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR102316513B1/en
+    lang: ko
+    inventors:
+    - 김형동
+    - 전지환
+    - 신현웅
+    - 김민기
+- group: university
+  featured: false
+  records:
+  - number: KR102171632B1
+    title: 무선 통신 헬멧에 장착하는 양지향성 안테나 장치
+    date: '2020-10-29'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR102171632B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 김민기
+    - 신현웅
+- group: university
+  featured: false
+  records:
+  - number: KR20190090257A
+    title: 안테나 및 이를 포함하는 통신 단말
+    date: '2019-08-01'
+    label: Korean patent application publication
+    url: https://patents.google.com/patent/KR20190090257A/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 궈용약
+    - 김민기
+    - 이홍구
+    - 전지환
+    - 신현웅
+    - 김지훈
+    - 문성진
+- group: university
+  featured: false
+  records:
+  - number: KR101927797B1
+    title: 안테나 및 이를 포함하는 통신 단말
+    date: '2018-12-12'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101927797B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 전지환
+    - 궈용약
+    - 이홍구
+    - 신현웅
+    - 김지훈
+    - 김민기
+    - 박동희
+- group: university
+  featured: false
+  records:
+  - number: KR101846300B1
+    title: 안테나 및 이를 포함하는 통신 단말
+    date: '2018-05-28'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101846300B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 전지환
+    - 궈용약
+    - 이홍구
+    - 유상문
+    - 신현웅
+    - 김민기
+    - 김지훈
+- group: university
+  featured: false
+  records:
+  - number: KR101843471B1
+    title: 안테나 및 이를 포함하는 통신 단말
+    date: '2018-03-29'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101843471B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 유상문
+    - 궈용약
+    - 신현웅
+    - 전지환
+    - 박동희
+    - 김민기
+    - 김지훈
+- group: university
+  featured: false
+  records:
+  - number: KR101824524B1
+    title: 안테나 및 이를 포함하는 통신 단말
+    date: '2018-02-01'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101824524B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 궈용약
+    - 이홍구
+    - 신현웅
+    - 김민기
+- group: university
+  featured: false
+  records:
+  - number: KR101750199B1
+    title: 모듈용 그라운드 방사 안테나
+    date: '2017-06-23'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101750199B1/ko
+    lang: ko
+    inventors:
+    - 장서
+    - 문성진
+    - 전지환
+    - 김민기
+    - 김지훈
+    - 이홍구
+    - 신현웅
+    - 유상문
+    - 박동희
+    - 곡용약
+    - 김형동
+- group: university
+  featured: false
+  records:
+  - number: KR101750198B1
+    title: 금속 테두리 구조를 이용하여 공진 주파수 제어가 가능한 광대역 그라운드 방사 안테나
+    date: '2017-06-23'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101750198B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 신현웅
+    - 문성진
+    - 곡용약
+    - 장서
+    - 김민기
+    - 김지훈
+    - 박동희
+    - 이홍구
+    - 전지환
+    - 유상문
+- group: university
+  featured: false
+  records:
+  - number: KR20170047609A
+    title: 카드 내장형 NFC 및 BLE 안테나
+    date: '2017-05-08'
+    label: Korean patent application publication
+    url: https://patents.google.com/patent/KR20170047609A/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 문성진
+    - 김지훈
+    - 김민기
+    - 박동희
+    - 유상문
+    - 전지환
+    - 이정훈
+    - 신현웅
+- group: university
+  featured: false
+  records:
+  - number: KR101708569B1
+    title: 삼중 대역 그라운드 방사 안테나
+    date: '2017-02-21'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101708569B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 장서
+    - 박동희
+    - 유상문
+    - 김민기
+    - 김지훈
+    - 신현웅
+- group: university
+  featured: false
+  records:
+  - number: KR101698688B1
+    title: 리시버 라인을 활용하는 무선 블루투스 이어셋용 안테나
+    date: '2017-01-20'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101698688B1/ko
+    lang: ko
+    inventors:
+    - 장서
+    - 문성진
+    - 전지환
+    - 김민기
+    - 김지훈
+    - 이정훈
+    - 이홍구
+    - 신현웅
+    - 지샨자히드
+    - 곡용약
+    - 김형동
+- group: university
+  featured: false
+  records:
+  - number: KR101684174B1
+    title: 스테레오 타입 무선 헤드셋용 FM 라디오 안테나
+    date: '2016-12-07'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101684174B1/ko
+    lang: ko
+    inventors:
+    - 전지환
+    - 김민기
+    - 신현웅
+    - 유상문
+    - 김형동
+- group: university
+  featured: false
+  records:
+  - number: KR101679925B1
+    title: 링크 라인을 이용한 안테나 장치
+    date: '2016-11-28'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101679925B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 김민기
+    - 곡용약
+    - 장서
+- group: university
+  featured: false
+  records:
+  - number: KR101648670B1
+    title: 루프 구조를 이용한 이중 대역 그라운드 방사 안테나
+    date: '2016-08-17'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101648670B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 전지환
+    - 문성진
+    - 신현웅
+    - 장서
+    - 김민기
+- group: university
+  featured: false
+  records:
+  - number: KR101640709B1
+    title: 고감도 그라운드 방사 안테나
+    date: '2016-07-18'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101640709B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 곡용약
+    - 장서
+    - 김민기
+    - 이정훈
+- group: university
+  featured: false
+  records:
+  - number: KR101607396B1
+    title: 격리도 향상을 위한 안테나 장치
+    date: '2016-03-29'
+    label: Korean patent grant publication
+    url: https://patents.google.com/patent/KR101607396B1/ko
+    lang: ko
+    inventors:
+    - 김형동
+    - 김민기
+    - 문성진
+    - 곡용약
+    - 이정훈

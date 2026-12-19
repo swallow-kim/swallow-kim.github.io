@@ -1,0 +1,143 @@
+<div class="cv-sheet" id="cv">
+  <p class="lead cv-lead">RF &amp; Wireless Systems Engineer</p>
+
+  <nav class="cv-nav" aria-label="CV sections">
+    <a class="portfolio-text-link" href="#experience">Work Experience</a>
+    <a class="portfolio-text-link" href="#antenna-product-experience">Antenna &amp; Wearable Product Experience</a>
+    <a class="portfolio-text-link" href="#technical-skills">Technical Skills</a>
+    <a class="portfolio-text-link" href="#education">Education</a>
+    <a class="portfolio-text-link" href="#selected-publications">Publications</a>
+    <a class="portfolio-text-link" href="#patents">Patents &amp; Published Applications</a>
+    <a class="portfolio-text-link" href="#honors-awards">Honors &amp; Awards</a>
+  </nav>
+
+  <section class="cv-section" id="experience" aria-labelledby="cv-experience-title">
+    <h2 id="cv-experience-title">Work Experience</h2>
+
+    <article class="cv-role">
+      <header class="cv-role__heading">
+        <div>
+          <h3>Samsung Electronics, System LSI Business</h3>
+          <p>Staff Engineer</p>
+        </div>
+        <p class="journal-kicker">Mar 2020–Present</p>
+      </header>
+      <ol class="cv-assignments">
+        <li>
+          <div class="cv-role__heading">
+            <h4>UWB Wireless Systems: Rx Digital Front End</h4>
+            <p class="journal-kicker">Aug 2025–Present</p>
+          </div>
+          <p>Develop receiver filtering and signal-conditioning algorithms. Analyze how blockers, interference, and analog impairments affect receiver performance using C++ link-level simulation, laboratory measurements, and Python/MATLAB analysis.</p>
+          <p>Develop configurable channel impulse response models for UWB radar simulation.</p>
+        </li>
+        <li>
+          <div class="cv-role__heading">
+            <h4>Adaptive Antenna Tuning Algorithm Development</h4>
+            <p class="journal-kicker">Aug 2023–Jul 2025</p>
+          </div>
+          <p>Led the development of adaptive antenna impedance-tuning algorithms for mobile RF systems, using impedance characterization, RF calibration, and tuner control. Built automated measurements to compare conducted and over-the-air performance under changing antenna loads.</p>
+        </li>
+        <li>
+          <div class="cv-role__heading">
+            <h4>RF Transmitter System Development &amp; Validation: Wideband Memory DPD</h4>
+            <p class="journal-kicker">Mar 2020–Jul 2023</p>
+          </div>
+          <p>Integrated a wideband memory digital predistortion (DPD) model into the transmitter system and developed automated board-level validation workflows. Used waveform generation, RF capture, de-embedding, and ACLR/EVM measurements to verify transmitter performance across power-amplifier configurations, including Doherty.</p>
+        </li>
+      </ol>
+    </article>
+  </section>
+
+  <section class="cv-section" id="antenna-product-experience" aria-labelledby="cv-antenna-title">
+    <h2 id="cv-antenna-title">Antenna &amp; Wearable Product Experience</h2>
+    <article class="cv-role">
+      <header class="cv-role__heading">
+        <div>
+          <h3>RadiNa</h3>
+          <p>Antenna Development for Mobile, Wearable &amp; IoT Products (during Ph.D.)</p>
+        </div>
+        <p class="journal-kicker">Mar 2013–Feb 2020</p>
+      </header>
+      <p>Worked on compact antennas and matching networks for mobile, wearable, and IoT products. Took prototypes through tuning, S-parameter and over-the-air measurements, and product-level troubleshooting.</p>
+    </article>
+  </section>
+
+  <section class="cv-section" id="technical-skills" aria-labelledby="cv-skills-title">
+    <h2 id="cv-skills-title">Technical Skills</h2>
+    <dl class="cv-skills">
+      <div><dt>Wireless system integration</dt><dd>Antenna, RF front end, modem, and platform integration; conducted-to-OTA correlation and system debugging.</dd></div>
+      <div><dt>Antenna &amp; RF front end</dt><dd>Compact antennas, matching networks, impedance characterization, adaptive tuning, and RF calibration.</dd></div>
+      <div><dt>RF measurement &amp; OTA validation</dt><dd>S-parameters, conducted and OTA measurements, chamber testing, and RF test automation.</dd></div>
+      <div><dt>Interference &amp; receiver analysis</dt><dd>UWB Rx digital front end, link budgets, link-level simulation, and blocker and analog impairment analysis.</dd></div>
+      <div><dt>RF hardware validation</dt><dd>Board-level transmitter and DPD validation, including ACLR/EVM characterization.</dd></div>
+      <div><dt>Programming</dt><dd>Python, MATLAB, and C++.</dd></div>
+    </dl>
+  </section>
+
+  <section class="cv-section" id="education" aria-labelledby="cv-education-title">
+    <h2 id="cv-education-title">Education</h2>
+    <article class="cv-role">
+      <header class="cv-role__heading">
+        <div>
+          <h3>Hanyang University</h3>
+          <p>Ph.D., Electronics &amp; Computer Engineering</p>
+        </div>
+        <p class="journal-kicker">Mar 2013–Feb 2020</p>
+      </header>
+      <p>Research: compact and multiband mobile antennas. Advisor: Prof. Hyeongdong Kim.</p>
+    </article>
+
+    <article class="cv-role">
+      <header class="cv-role__heading">
+        <div>
+          <h3>Hanyang University</h3>
+          <p>B.S., Electronics &amp; Communications Engineering</p>
+        </div>
+        <p class="journal-kicker">Mar 2008–Feb 2013</p>
+      </header>
+    </article>
+  </section>
+
+  <section class="cv-section" id="selected-publications" aria-labelledby="cv-publications-title">
+    <h2 id="cv-publications-title">Publications</h2>
+    {% assign journals = site.data.publications | where: "kind", "journal" %}
+    {% assign conferences = site.data.publications | where: "kind", "conference" %}
+    <h3>Journal Articles</h3>
+    <ol class="publication-list">
+      {% for paper in journals %}
+      {% include publication-record.html paper=paper %}
+      {% endfor %}
+    </ol>
+    <h3>Conference Papers</h3>
+    <ol class="publication-list">
+      {% for paper in conferences %}
+      {% include publication-record.html paper=paper %}
+      {% endfor %}
+    </ol>
+    <p><a class="portfolio-text-link" href="{{ site.data.profile.scholar }}">Google Scholar profile</a></p>
+  </section>
+
+  <section class="cv-section" id="patents" aria-labelledby="cv-patents-title">
+    <h2 id="cv-patents-title">Patents &amp; Published Applications</h2>
+    {% assign industry = site.data.patent_applications | where: "group", "industry" %}
+    {% assign university = site.data.patent_applications | where: "group", "university" %}
+    <h3>Samsung Electronics</h3>
+    <ol class="publication-list">
+      {% for family in industry %}
+      {% include patent-record.html family=family %}
+      {% endfor %}
+    </ol>
+    <h3>Hanyang University</h3>
+    <ol class="publication-list">
+      {% for family in university %}
+      {% include patent-record.html family=family %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="cv-section" id="honors-awards" aria-labelledby="cv-honors-title">
+    <h2 id="cv-honors-title">Honors &amp; Awards</h2>
+    <p>Joint contributor to “Development of Miniaturized Antenna Technology for Wireless Terminals,” a project recognized in Korea’s Top 100 R&amp;D Achievements (2015).</p>
+  </section>
+</div>
