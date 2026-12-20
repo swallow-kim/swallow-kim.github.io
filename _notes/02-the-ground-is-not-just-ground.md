@@ -90,11 +90,17 @@ The **modal significance**
 
 is a source-independent indicator of how close a mode is to resonance. It does not tell us whether a particular feed excites that mode strongly.
 
-Feed coupling is described by a **modal excitation coefficient (MEC)**. The driven modal weight also includes the eigenvalue term. Depending on the formulation and software, this result is reported as a **modal weighting coefficient (MWC)** or modal expansion coefficient.
+Feed coupling is described by a **modal excitation coefficient (MEC)**, V<sub>n</sub><sup>i</sup>. The weight of each mode in the driven current combines the MEC with the eigenvalue term. With the usual normalization of the characteristic currents to unit radiated power,
+
+<code>α<sub>n</sub> = V<sub>n</sub><sup>i</sup> / (1 + jλ<sub>n</sub>)</code>
+
+Depending on the formulation and software, this weight is reported as a **modal weighting coefficient (MWC)** or modal expansion coefficient.
 
 Therefore:
 
 > A resonant characteristic mode is available for excitation, but it may still have a small weight in the driven antenna current if the feed position or orientation is poor.
+
+Chapter 3 shows how the MEC follows from the source current and the modal fields through the reaction theorem.
 
 <figure class="technical-figure">
   <picture tabindex="0">
@@ -151,4 +157,4 @@ This viewpoint explains several common results:
 
 ## Next Chapter Preview
 
-Chapter 3 discusses feed placement and two established coupling-element concepts: **capacitive coupling elements (CCE)** and **inductive coupling elements (ICE)**.
+Chapter 3 uses the reaction theorem to explain feed placement: an electric source current couples to the modal electric field, and a magnetic source current couples to the modal magnetic field. The established **capacitive coupling element (CCE)** and **inductive coupling element (ICE)** are the two basic cases.

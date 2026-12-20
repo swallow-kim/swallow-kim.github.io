@@ -351,58 +351,90 @@ def fig2_1_mode_profile():
 
 
 def fig3_1_coupling_elements():
+    """Reaction view of chassis-mode excitation (dissertation Eqs. (9) and (10)).
+
+    Three encodings are kept apart: blue is the modal current J_n, muted grey is a
+    modal field (E_n or H_n), and heavy ink is an impressed source current (J^i or M^i).
+    """
     L, W = L_BOARD, W_BOARD
     fw = 9.2
     xlim, ylim = (-2.35, 10.75), (-0.75, W + 1.55)
     ax_w_in = 4.42
     ax_h_in = ax_w_in * (ylim[1] - ylim[0]) / (xlim[1] - xlim[0])
-    title_in, inset_in, gap_in, foot_in = 0.42, 1.72, 0.12, 0.45
+    title_in, inset_in, gap_in, foot_in = 0.86, 1.72, 0.12, 0.62
     fh = title_in + ax_h_in + gap_in + inset_in + foot_in
     fig = plt.figure(figsize=(fw, fh))
     lefts = (0.012, 0.508)
     top_b = (foot_in + inset_in + gap_in) / fh
     axes = [fig.add_axes([lf, top_b, ax_w_in / fw, ax_h_in / fh]) for lf in lefts]
     insets = [fig.add_axes([lf, foot_in / fh, ax_w_in / fw, inset_in / fh]) for lf in lefts]
-    ty = 1 - 0.21 / fh
-    for lf, lab, title in ((lefts[0], "(a)", "Capacitive coupling near an E-field maximum"),
-                           (lefts[1], "(b)", "Inductive coupling near a current maximum")):
+
+    def source_arrow(ax, p0, p1, scale=11.0):
+        ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=scale, linewidth=2.3,
+                                     color=INK, shrinkA=0, shrinkB=0, zorder=7))
+
+    def field_arrow(ax, p0, p1, scale=7.0):
+        ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=scale, linewidth=0.9,
+                                     color=MUTED, shrinkA=0, shrinkB=0, zorder=4))
+
+    def out_of_page(ax, xy, radius, color, linewidth, dot):
+        ax.add_patch(Circle(xy, radius, facecolor=PAPER, edgecolor=color, linewidth=linewidth, zorder=6))
+        ax.add_patch(Circle(xy, dot, facecolor=color, edgecolor=color, zorder=7))
+
+    ty, ey = 1 - 0.21 / fh, 1 - 0.58 / fh
+    for lf, lab, title, eq in (
+            (lefts[0], "(a)", "J-type source at a modal E-field maximum",
+             r"$V_n^{\,i}=\int \mathbf{E}_n\cdot\mathbf{J}^{\,i}\,d\tau$"),
+            (lefts[1], "(b)", "M-type source at a modal H-field maximum",
+             r"$V_n^{\,i}=-\int \mathbf{H}_n\cdot\mathbf{M}^{\,i}\,d\tau$")):
         fig.text(lf + 0.008, ty, lab, fontweight="bold", fontsize=10, va="center")
         fig.text(lf + 0.045, ty, title, fontsize=9.3, va="center")
+        fig.text(lf + 0.045, ey, eq, fontsize=10.6, va="center")
 
-    # (a) CCE at the short end, top view: plate, gap, feed, and E across the gap.
+    # (a) CCE at the short end, top view. The source current crosses the gap along
+    # the modal E field, so E_n . J^i is large.
     ax = axes[0]
     draw_board(ax, regions=("right",))
-    gap = 0.55
+    gap = 0.80
     ax.add_patch(Rectangle((-gap - 0.36, 0.2 * W), 0.36, 0.6 * W, facecolor=PAPER, edgecolor=INK, linewidth=1.5))
-    ax.plot([-gap, 0], [0.5 * W, 0.5 * W], color=INK, linewidth=1.2)
-    ax.plot(-gap / 2, 0.5 * W, marker="o", markersize=5, markerfacecolor=PAPER, markeredgecolor=INK,
-            markeredgewidth=1.0, zorder=6)
     for fy in (0.27, 0.37, 0.63, 0.73):
-        ax.add_patch(FancyArrowPatch((-0.05, fy * W), (-gap + 0.05, fy * W), arrowstyle="-|>", mutation_scale=5.5,
-                                     linewidth=0.8, color=MUTED, shrinkA=0, shrinkB=0))
+        field_arrow(ax, (-0.06, fy * W), (-gap + 0.06, fy * W), scale=5.5)
+    source_arrow(ax, (0.0, 0.5 * W), (-gap, 0.5 * W), scale=12)
     ax.text(-gap - 0.18, 0.8 * W + 0.18, "CCE", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
-    ax.text(-0.14, 0.2 * W - 0.18, r"$E$ across" "\n" "the gap", ha="right", va="top", fontsize=8.2, color=MUTED)
-    leader(ax, "feed", (-gap / 2 + 0.08, 0.5 * W + 0.05), (0.42, 0.5 * W + 0.62), ha="left")
+    ax.text(-0.14, 0.2 * W - 0.18, r"modal $\mathbf{E}_n$" "\n" "at the end", ha="right", va="top",
+            fontsize=8.2, color=MUTED)
+    leader(ax, r"source current $\mathbf{J}^{\,i}$ (feed)" "\n" r"parallel to $\mathbf{E}_n$",
+           (-gap / 2, 0.5 * W + 0.07), (0.42, 0.5 * W + 0.66), ha="left", fontsize=8.4)
     ax.text(0.42, 0.26, "charge / E-field maximum\n(current minimum)", ha="left", va="bottom", fontsize=8.0, color=MUTED)
     ax.text(L - 0.42, 0.26, "E-field\nmaximum", ha="right", va="bottom", fontsize=8.0, color=MUTED)
-    ax.text(L / 2, 0.375 * W, "surface-current maximum", ha="center", va="center", fontsize=8.0, color=BLUE)
+    ax.text(L / 2, 0.375 * W, r"modal current $\mathbf{J}_n$ maximum", ha="center", va="center", fontsize=8.0,
+            color=BLUE)
 
-    # (b) ICE at the long-edge centre, top view. With current along +x, H at this
-    # edge is normal to the board, so it is drawn inside the loop opening.
+    # (b) ICE at the long-edge center, top view. With J_n along +x, H_n at this edge
+    # points out of the board. A loop current that runs counter-clockwise in this
+    # view has its equivalent magnetic current M^i in the same direction.
     ax = axes[1]
     draw_board(ax)
-    x0, x1, yt = 4.2, 5.8, W + 0.78
+    x0, x1, yt = 4.0, 6.0, W + 0.96
+    ys = W + 0.50
     ax.plot([x0, x0, x1, x1], [W, yt, yt, W + 0.24], color=INK, linewidth=1.8, solid_joinstyle="miter",
             solid_capstyle="butt")
     ax.plot(x1, W + 0.12, marker="o", markersize=5, markerfacecolor=PAPER, markeredgecolor=INK,
             markeredgewidth=1.0, zorder=6)
-    for xc in (4.72, 5.28):
-        ax.add_patch(Circle((xc, W + 0.39), 0.14, fill=False, edgecolor=MUTED, linewidth=0.8))
-        ax.add_patch(Circle((xc, W + 0.39), 0.035, facecolor=MUTED, edgecolor=MUTED))
+    ax.add_patch(FancyArrowPatch((5.16, yt), (4.84, yt), arrowstyle="-|>", mutation_scale=12, linewidth=0,
+                                 color=INK, shrinkA=0, shrinkB=0, zorder=7))
+    for xc in (4.45, 5.55):
+        out_of_page(ax, (xc, ys), 0.13, MUTED, 0.8, 0.033)
+    out_of_page(ax, (5.0, ys), 0.20, INK, 1.9, 0.075)
     ax.text(5.0, yt + 0.14, "ICE", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
-    leader(ax, "feed", (x1 + 0.08, W + 0.12), (6.4, W + 0.34), ha="left")
-    leader(ax, r"$H$ (normal to the board)", (4.58, W + 0.39), (3.85, W + 0.58), ha="right", color=MUTED)
-    ax.text(L / 2, 0.375 * W, "surface-current maximum", ha="center", va="center", fontsize=8.0, color=BLUE)
+    leader(ax, "feed", (x1 + 0.08, W + 0.12), (6.65, W + 0.16), ha="left")
+    leader(ax, r"equivalent $\mathbf{M}^{\,i}$" "\n" "(out of the board)", (5.09, ys + 0.18), (6.65, W + 1.04),
+           ha="left", fontsize=8.4)
+    leader(ax, r"modal $\mathbf{H}_n$" "\n" "(out of the board)", (4.33, ys), (3.62, W + 0.36), ha="right",
+           color=MUTED)
+    leader(ax, r"loop current $I$", (4.80, yt + 0.06), (3.62, W + 1.20), ha="right")
+    ax.text(L / 2, 0.375 * W, r"modal current $\mathbf{J}_n$ maximum", ha="center", va="center", fontsize=8.0,
+            color=BLUE)
     ax.text(0.42, 0.26, "E-field\nmaximum", ha="left", va="bottom", fontsize=8.0, color=MUTED)
     ax.text(L - 0.42, 0.26, "E-field\nmaximum", ha="right", va="bottom", fontsize=8.0, color=MUTED)
     for ax in axes:
@@ -411,61 +443,75 @@ def fig3_1_coupling_elements():
         ax.set_aspect("equal")
         ax.axis("off")
 
-    # (a) Section: side view of the short end.
+    # (a) Section: side view of the short end. E_n is the field of the chassis mode
+    # itself, so it fringes out of the ground end and is not drawn as a field that
+    # terminates on the coupling element.
     ax = insets[0]
     ax.plot([0, 2.25], [0, 0], color=INK, linewidth=3.2, solid_capstyle="butt")
     ax.plot([2.25, 2.85], [0, 0], color=INK, linewidth=3.2, linestyle=(0, (1.1, 1.1)))
     ax.plot([-gap - 0.36, -gap], [0, 0], color=INK, linewidth=3.2, solid_capstyle="butt")
-    ax.add_patch(FancyArrowPatch((-0.04, 0), (-gap + 0.04, 0), arrowstyle="-|>", mutation_scale=7, linewidth=0.9,
-                                 color=MUTED, shrinkA=0, shrinkB=0))
-    t = np.linspace(0, np.pi, 80)
-    for xp, xc in ((0.22, -gap - 0.10), (0.62, -gap - 0.30)):
-        cx, rx = (xp + xc) / 2, (xp - xc) / 2
-        ry = 0.70 * rx + 0.06
-        for sgn in (1, -1):
-            ax.plot(cx + rx * np.cos(t), sgn * ry * np.sin(t), color=MUTED, linewidth=0.9)
-            ax.add_patch(FancyArrowPatch((cx + 0.05, sgn * ry), (cx - 0.05, sgn * ry), arrowstyle="-|>",
-                                         mutation_scale=7, linewidth=0.9, color=MUTED, shrinkA=0, shrinkB=0))
+    s = np.linspace(0, 1, 60)
+    for sgn in (1, -1):
+        for p0, p1, p2 in (((0.00, 0.045), (-0.62, 0.11), (-1.80, 0.47)),
+                           ((0.10, 0.030), (0.03, 0.50), (-0.98, 0.66)),
+                           ((0.44, 0.030), (0.44, 0.60), (1.22, 0.66))):
+            bx = (1 - s) ** 2 * p0[0] + 2 * (1 - s) * s * p1[0] + s ** 2 * p2[0]
+            by = (1 - s) ** 2 * p0[1] + 2 * (1 - s) * s * p1[1] + s ** 2 * p2[1]
+            ax.plot(bx, sgn * by, color=MUTED, linewidth=0.9)
+            field_arrow(ax, (bx[-4], sgn * by[-4]), (bx[-1], sgn * by[-1]))
+    source_arrow(ax, (0.0, 0.0), (-gap, 0.0))
     ax.text(-gap - 0.52, 0.0, "CCE", ha="right", va="center", fontsize=8.2, fontweight="bold")
-    ax.text(1.55, -0.17, "ground plane (edge-on)", ha="center", va="top", fontsize=8.2, color=MUTED)
-    leader(ax, r"$E$ from the ground end to the CCE", (0.05, 0.50), (0.75, 0.62), ha="left", color=MUTED)
-    ax.text(-2.05, 0.83, "Side view of the short end", fontsize=8.6, va="center")
+    ax.text(1.75, -0.17, "ground plane (edge-on)", ha="center", va="top", fontsize=8.2, color=MUTED)
+    leader(ax, r"$\mathbf{E}_n$ fringing from" "\n" "the ground end", (0.80, 0.585), (1.50, 0.36), ha="left",
+           color=MUTED)
+    ax.text(-0.42, -0.29, r"$\mathbf{J}^{\,i}$", ha="center", va="center", fontsize=8.8)
+    ax.text(-2.05, 0.90, "Side view of the short end", fontsize=8.6, va="center")
     ax.set_xlim(-2.1, 2.99)
     ax.set_ylim(-0.99, 0.99)
     ax.set_aspect("equal")
     ax.axis("off")
 
-    # (b) Section: end view at the long-edge centre, looking against the current,
-    # so the current comes out of the page and H circulates counter-clockwise.
+    # (b) Section: end view at the long-edge center, looking against the current,
+    # so J_n comes out of the page and H_n circulates counter-clockwise. It passes
+    # upward through the loop opening, parallel to M^i.
     ax = insets[1]
     c = W / 2
     ax.plot([-c, c], [0, 0], color=INK, linewidth=3.2, solid_capstyle="butt")
-    xl = c + 0.82
+    xl = c + 0.88
     ax.plot([xl - 0.13, xl + 0.13], [0, 0], color=INK, linewidth=3.2, solid_capstyle="butt")
     t = np.linspace(0, 2 * np.pi, 240)
-    for a in (c + 0.22, c + 0.52):
+    a_outer = c + 0.60
+    for a in (c + 0.14, a_outer):
         b = math.sqrt(a * a - c * c)
         ax.plot(a * np.cos(t), b * np.sin(t), color=MUTED, linewidth=0.9)
-        ax.add_patch(FancyArrowPatch((0.1, b), (-0.1, b), arrowstyle="-|>", mutation_scale=7, linewidth=0.9,
-                                     color=MUTED, shrinkA=0, shrinkB=0))
-        ax.add_patch(FancyArrowPatch((-0.1, -b), (0.1, -b), arrowstyle="-|>", mutation_scale=7, linewidth=0.9,
-                                     color=MUTED, shrinkA=0, shrinkB=0))
+        field_arrow(ax, (0.1, b), (-0.1, b))
+        field_arrow(ax, (-0.1, -b), (0.1, -b))
+    field_arrow(ax, (a_outer, -0.13), (a_outer, 0.13))
     for xc in (-1.5, 0.0, 1.5):
         ax.add_patch(Circle((xc, 0.0), 0.17, facecolor=PAPER, edgecolor=BLUE, linewidth=0.9, zorder=5))
         ax.add_patch(Circle((xc, 0.0), 0.05, facecolor=BLUE, edgecolor=BLUE, zorder=6))
-    ax.text(0, -2.3, r"ground plane (end-on); current $J$ flows out of the page", ha="center", va="center",
-            fontsize=8.2, color=BLUE)
-    leader(ax, "ICE conductor", (xl + 0.1, -0.04), (xl + 0.75, -0.72), ha="left")
-    leader(ax, r"$H$ through the loop", (c + 0.40, 0.2), (xl + 0.75, 0.92), ha="left", color=MUTED)
+    xm = c + 0.37
+    source_arrow(ax, (xm, -0.50), (xm, 0.50))
+    ax.text(0, -2.3, r"ground plane (end-on); modal current $\mathbf{J}_n$ flows out of the page", ha="center",
+            va="center", fontsize=8.2, color=BLUE)
+    leader(ax, "ICE conductor", (xl + 0.1, -0.04), (xl + 0.75, -0.80), ha="left")
+    leader(ax, r"$\mathbf{M}^{\,i}$ parallel to $\mathbf{H}_n$", (xm + 0.05, 0.38), (xl + 0.75, 0.72), ha="left",
+           fontsize=8.4)
+    leader(ax, r"modal $\mathbf{H}_n$", (-2.83, 0.94), (-3.90, 1.08), ha="right", color=MUTED)
     ax.set_xlim(-6.9, 9.5)
     half = (9.5 + 6.9) * inset_in / ax_w_in / 2
-    ax.text(-6.8, half - 0.32, "End view at the long-edge centre", fontsize=8.6, va="center")
+    ax.text(-6.8, half - 0.32, "End view at the long-edge center", fontsize=8.6, va="center")
     ax.set_ylim(-half, half)
     ax.set_aspect("equal")
     ax.axis("off")
 
-    fig.text(0.5, 0.2 / fh,
-             "CCE and ICE are established coupling-element examples; a practical IFA, PIFA, loop, or slot may combine both mechanisms.",
+    fig.text(0.5, 0.40 / fh,
+             r"$\mathbf{E}_n$, $\mathbf{H}_n$: fields of the chassis mode.   "
+             r"$\mathbf{J}^{\,i}$, $\mathbf{M}^{\,i}$: impressed electric and magnetic source currents.",
+             ha="center", va="center", fontsize=8.6, color=INK)
+    fig.text(0.5, 0.17 / fh,
+             "Schematic, not a simulation result. A CCE is a J-type source and an ICE is an M-type source; "
+             "a practical antenna mixes both.",
              ha="center", va="center", fontsize=8.4, color=MUTED)
     save(fig, "fig3_1")
 

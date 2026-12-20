@@ -39,6 +39,8 @@ All values are -6 dB impedance bandwidths for cases tuned near 800 MHz. The tick
 
 `fig1_1`, `fig1_3`, `fig2_1`, and `fig3_1` are schematics drawn by the generator. They contain no simulation or measurement data, and each figure says so in its own labels or footer.
 
+`fig3_1` carries the two modal-excitation integrals of dissertation Eqs. (9) and (10), printed p. 16 / PDF p. 31: an impressed electric current reacts with the modal electric field, and an impressed magnetic current reacts with the modal magnetic field. The figure keeps the dissertation symbols (E_n, H_n, J^i, M^i, dτ) and writes each volume integral with a single integral sign. The field lines, the coupling-element shapes, and the J-type / M-type labels are drawn for this note and are not taken from a dissertation figure.
+
 `fig1_2` plots the single-mode Chu expression Q = (ka)^-3 + (ka)^-1. Its two markers are computed in the generator at 800 MHz with *a* equal to half the diagonal of the 25 mm × 5 mm clearance (ka ≈ 0.21) and of the 115 mm × 50 mm ground plane that contains it (ka ≈ 1.05). The right-hand axis uses the matched VSWR 3:1 (-6 dB) relation, fractional bandwidth ≈ 2 / (√3 Q), valid for Q ≫ 1.
 
 ## Reproduction environment
